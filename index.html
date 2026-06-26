@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A beautiful digital scrapbook made with love, dedicated to my beloved sister – forever my best friend." />
+    <title>For My Beloved Sister 💖</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Loading Screen -->
+    <div id="loader" class="loader-screen">
+      <div class="loader-heart">💖</div>
+      <p class="loader-text">Opening with love...</p>
+    </div>
+
+    <!-- Background Effects -->
+    <div class="bg-effects">
+      <div class="aurora aurora-1"></div>
+      <div class="aurora aurora-2"></div>
+      <div class="aurora aurora-3"></div>
+      <canvas id="particles-canvas"></canvas>
+    </div>
+
+
+
+    <!-- Navigation -->
+    <header id="main-nav" class="glass-nav">
+      <nav>
+        <a href="#hero" class="nav-logo">💖</a>
+        <ul class="nav-links">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#letter">Letter</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#reasons">Why You</a></li>
+          <li><a href="#wishes">Wishes</a></li>
+          <li><a href="#guestbook">Guest Book</a></li>
+        </ul>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ═══════ HERO SECTION ═══════ -->
+      <section id="hero" class="section-hero">
+        <div class="hero-particles" id="hero-particles"></div>
+        <div class="hero-content">
+          <div class="hero-badge">✨ Made with love ✨</div>
+          <h1 class="hero-title">
+            <span class="title-line">To My</span>
+            <span class="title-line title-highlight">Wonderful</span>
+            <span class="title-line">Sister</span>
+          </h1>
+          <p class="hero-subtitle">
+            A sister is not just family — she is my first best friend,
+            my forever protector, my happiness, my biggest blessing.
+          </p>
+          <div class="typing-wrapper">
+            <span class="typing-label">You are my</span>
+            <span class="typing-text" id="typing-text"></span>
+          </div>
+          <div class="hero-buttons">
+            <a href="#letter" class="btn btn-glow">
+              <span>Read My Letter</span>
+              <div class="btn-shimmer"></div>
+            </a>
+            <a href="#gallery" class="btn btn-outline">Memory Gallery</a>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ═══════ LOVE LETTER ═══════ -->
+      <section id="letter" class="section-letter">
+        <div class="section-header reveal">
+          <span class="section-tag">💌 From the heart</span>
+          <h2 class="section-title">A Letter For You</h2>
+        </div>
+        <div class="letter-card reveal">
+          <div class="letter-seal">💌</div>
+          <div class="letter-paper">
+            <p class="letter-line">My Dearest Sister,</p>
+            <p class="letter-line">Thank you for always standing beside me.</p>
+            <p class="letter-line">Thank you for making difficult days easier.</p>
+            <p class="letter-line">Thank you for every smile.</p>
+            <p class="letter-line">Thank you for every sacrifice.</p>
+            <p class="letter-line">No matter where life takes us...</p>
+            <p class="letter-line">You will always have a special place in my heart.</p>
+            <p class="letter-line letter-closing">I love you endlessly.</p>
+            <p class="letter-line letter-sign">With all my love,</p>
+            <p class="letter-line letter-sign">Your Brother, <strong>Sujal</strong> 💖</p>
+            <p class="letter-heart">❤️</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════ MEMORY GALLERY ═══════ -->
+      <section id="gallery" class="section-gallery">
+        <div class="section-header reveal">
+          <span class="section-tag">📸 Captured moments</span>
+          <h2 class="section-title">Memory Gallery</h2>
+          <p class="section-desc">Every photo tells a story of love and laughter</p>
+        </div>
+        <div class="gallery-masonry" id="gallery-grid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ═══════ REASONS ═══════ -->
+      <section id="reasons" class="section-reasons">
+        <div class="section-header reveal">
+          <span class="section-tag">🌸 Because you're special</span>
+          <h2 class="section-title">Why You're Amazing</h2>
+        </div>
+        <div class="reasons-grid" id="reasons-grid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- ═══════ MEMORY JAR ═══════ -->
+      <section id="memory-jar" class="section-jar">
+        <div class="section-header reveal">
+          <span class="section-tag">🫙 Precious memories</span>
+          <h2 class="section-title">Memory Jar</h2>
+          <p class="section-desc">Click the jar to pull out a memory</p>
+        </div>
+        <div class="jar-wrapper reveal">
+          <div class="jar-glow"></div>
+          <div class="jar-visual" id="jar-click">
+            <div class="jar-lid-part"></div>
+            <div class="jar-body-part">
+              <div class="jar-note n1">💌</div>
+              <div class="jar-note n2">💗</div>
+              <div class="jar-note n3">✨</div>
+              <div class="jar-note n4">🌸</div>
+              <div class="jar-note n5">💜</div>
+            </div>
+          </div>
+          <div class="jar-message-card glass-card" id="jar-message">
+            <p>✨ Tap the jar to reveal a memory ✨</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════ WORLD OF WISHES ═══════ -->
+      <section id="wishes" class="section-wishes">
+        <div class="section-header reveal">
+          <span class="section-tag">🌍 Across the universe</span>
+          <h2 class="section-title">World of Wishes</h2>
+          <p class="section-desc">Click the stars to discover wishes for you</p>
+        </div>
+        <div class="wishes-sky reveal" id="wishes-sky">
+          <!-- Stars populated by JS -->
+        </div>
+        <div class="wish-reveal glass-card" id="wish-display">
+          <p>✨ Click a star above ✨</p>
+        </div>
+      </section>
+
+      <!-- ═══════ COMPLIMENT GENERATOR ═══════ -->
+      <section id="compliments" class="section-compliments">
+        <div class="compliment-wrapper reveal">
+          <div class="compliment-card glass-card">
+            <div class="compliment-icon">💎</div>
+            <h2 class="section-title">Just For You</h2>
+            <div class="compliment-display">
+              <p id="compliment-text">"You are simply the best."</p>
+            </div>
+            <button id="btn-compliment" class="btn btn-glow">
+              <span>✨ Generate Compliment</span>
+              <div class="btn-shimmer"></div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════ SURPRISE GIFT ═══════ -->
+      <section id="surprise" class="section-surprise">
+        <div class="section-header reveal">
+          <span class="section-tag">🎁 A special surprise</span>
+          <h2 class="section-title">Open Your Gift</h2>
+        </div>
+        <div class="gift-wrapper reveal">
+          <div class="gift-box-3d" id="gift-box">
+            <div class="gift-top">
+              <div class="gift-ribbon-h"></div>
+              <div class="gift-bow">🎀</div>
+            </div>
+            <div class="gift-bottom">
+              <div class="gift-ribbon-v"></div>
+            </div>
+          </div>
+          <div class="gift-reveal" id="gift-reveal">
+            <h3>❤️ I Love You Sister ❤️</h3>
+            <p>You are the greatest gift life ever gave me</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════ FLOATING QUOTES ═══════ -->
+      <section class="section-quotes">
+        <div class="quotes-marquee">
+          <div class="marquee-track">
+            <span class="marquee-item">Sisters make the world brighter ✨</span>
+            <span class="marquee-item">Family is forever 💖</span>
+            <span class="marquee-item">You are priceless 💎</span>
+            <span class="marquee-item">Love knows no distance 🌍</span>
+            <span class="marquee-item">A sister's love is timeless ⏳</span>
+            <span class="marquee-item">You are my sunshine ☀️</span>
+            <span class="marquee-item">Sisters make the world brighter ✨</span>
+            <span class="marquee-item">Family is forever 💖</span>
+            <span class="marquee-item">You are priceless 💎</span>
+            <span class="marquee-item">Love knows no distance 🌍</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══════ GUEST BOOK ═══════ -->
+      <section id="guestbook" class="section-guestbook">
+        <div class="section-header reveal">
+          <span class="section-tag">💬 Leave your love</span>
+          <h2 class="section-title">Guest Book</h2>
+        </div>
+        <div class="guestbook-layout reveal">
+          <div class="guestbook-form-card glass-card">
+            <form id="guestbook-form">
+              <div class="form-group">
+                <label for="gb-name">Your Name</label>
+                <input type="text" id="gb-name" placeholder="Enter your name..." required>
+              </div>
+              <div class="form-group">
+                <label for="gb-message">Your Message</label>
+                <textarea id="gb-message" placeholder="Write something beautiful..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-glow">
+                <span>Sign with ❤️</span>
+                <div class="btn-shimmer"></div>
+              </button>
+            </form>
+          </div>
+          <div class="guestbook-entries" id="guestbook-entries">
+            <!-- Entries appear here -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ═══════ FOOTER ═══════ -->
+    <footer class="site-footer">
+      <div class="footer-aurora"></div>
+      <div class="footer-content">
+        <div class="footer-heart">
+          <span class="heart-beat">❤️</span>
+        </div>
+        <p class="footer-message">
+          "No matter how old we become...<br>
+          You will always be my sister."
+        </p>
+        <p class="footer-thanks">Thank you for existing.</p>
+        <h3 class="footer-sign">❤️ Forever With Love ❤️</h3>
+        <p class="footer-author">Made with ❤️ by <strong>Sujal</strong></p>
+        <div class="footer-sparkles">
+          <span>✨</span><span>💖</span><span>✨</span><span>💖</span><span>✨</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ═══════ MUSIC PLAYER ═══════ -->
+    <div class="music-player glass-card" id="music-player">
+      <button id="music-toggle" class="music-btn" aria-label="Toggle Music">
+        <span class="play-icon">▶</span>
+      </button>
+      <div class="music-visualizer" id="music-vis">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="music-info">
+        <span class="music-title">🎵 Playing for You</span>
+        <div class="music-progress-bg">
+          <div class="music-progress" id="music-progress"></div>
+        </div>
+      </div>
+    </div>
+    <!-- Hidden YouTube Player -->
+    <div id="yt-player-wrap" style="position:fixed;top:-9999px;left:-9999px;width:1px;height:1px;overflow:hidden;pointer-events:none;">
+      <div id="yt-player"></div>
+    </div>
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close" id="lightbox-close">&times;</button>
+      <img id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
